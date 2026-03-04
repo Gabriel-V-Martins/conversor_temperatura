@@ -1,10 +1,27 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { useState } from "react";
+import { StyleSheet, Text, View, TextInput, Button } from "react-native";
 
 export default function App() {
+  const [celsius, setCelsius] = useState("");
+  const [fahrenheit, setFahrenheit] = useState("");
+
+  function converter() {
+    const temperatura_convertida = celsius * 1.8 + 32;
+    setFahrenheit(temperatura_convertida.toFixed(1));
+  }
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text>Conversor de Temperatura</Text>
+
+      <Text>Digite a temperatura atual:</Text>
+      <TextInput
+        placeholder="Temperatura em Celsius"
+        value={celsius}
+        onChange={setCelsius}
+        keyboardType="numeric"
+      />
+      <Button title="CONVERTER" onPress={converter} color="#fc0000" />
       <StatusBar style="auto" />
     </View>
   );
@@ -13,8 +30,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
