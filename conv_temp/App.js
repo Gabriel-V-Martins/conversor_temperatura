@@ -10,6 +10,7 @@ export default function App() {
     const temperatura_convertida = celsius * 1.8 + 32;
     setFahrenheit(temperatura_convertida.toFixed(1));
   }
+
   return (
     <View style={styles.container}>
       <Text>Conversor de Temperatura</Text>
@@ -21,7 +22,15 @@ export default function App() {
         onChange={setCelsius}
         keyboardType="numeric"
       />
-      <Button title="CONVERTER" onPress={converter} color="#fc0000" />
+      <Button
+        title="CONVERTER"
+        onPress={() => {
+          converter();
+          setCelsius("");
+        }}
+        color="#fc0000"
+      />
+      <Text>Temperatura convertida: {fahrenheit}</Text>
       <StatusBar style="auto" />
     </View>
   );
