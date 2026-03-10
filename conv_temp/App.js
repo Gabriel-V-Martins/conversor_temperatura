@@ -7,7 +7,8 @@ export default function App() {
   const [fahrenheit, setFahrenheit] = useState("");
 
   function converter() {
-    const temperatura_convertida = celsius * 1.8 + 32;
+    const c = parseFloat(celsius.replace(",", "."));
+    const temperatura_convertida = c * 1.8 + 32;
     setFahrenheit(temperatura_convertida.toFixed(1));
   }
 
@@ -19,7 +20,7 @@ export default function App() {
       <TextInput
         placeholder="Temperatura em Celsius"
         value={celsius}
-        onChange={setCelsius}
+        onChangeText={setCelsius}
         keyboardType="numeric"
       />
       <Button
